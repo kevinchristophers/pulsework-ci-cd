@@ -21,4 +21,11 @@ jobs:
       run: npm ci
       
     - name: Run tests
-      run: npm test
+      run: npm test  
+
+    - name: Run Synk Security Scan 
+      uses: snyk/action/node@master
+      env:
+        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      with:
+        args: --severity-threshold=high
